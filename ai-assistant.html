@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlossomMom | AI Report Assistant</title>
+    <style>
+        :root {
+            --primary: #FF85A2;
+            --primary-light: #FFB6C1;
+            --secondary: #FFD6E0;
+            --accent: #A78AFF;
+            --accent-light: #D9CCFF;
+            --light: #FFF4F6;
+            --dark: #5E2B42;
+            --text: #4A2B3A;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), #FF6B8B);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .upload-section {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .chat-section {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--primary);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .upload-area:hover {
+            background-color: rgba(255, 133, 162, 0.1);
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .uploaded-reports {
+            margin-top: 2rem;
+        }
+        
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--secondary);
+        }
+        
+        .report-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .report-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 1rem;
+        }
+        
+        .report-actions button {
+            background: var(--light);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .report-actions button:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 15px;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background: var(--accent);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background: white;
+            border: 1px solid var(--secondary);
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .chat-input button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+        }
+        
+        .analysis-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 15px;
+            display: none;
+        }
+        
+        .analysis-section h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .highlight {
+            background-color: rgba(255, 214, 0, 0.3);
+            padding: 0.2rem;
+            border-radius: 3px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-seedling logo-icon"></i>
+            BlossomMom
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#reports">Reports</a>
+            <a href="index.html#community">Community</a>
+            <a href="#" class="btn">Sign In</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="upload-section">
+            <h1><i class="fas fa-microscope"></i> Report Analysis</h1>
+            <p>Upload your pregnancy reports and our AI will analyze them for you</p>
+            
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & drop your medical reports here or click to browse</p>
+                <input type="file" id="fileInput" accept=".pdf,.jpg,.png,.jpeg" style="display: none;">
+            </div>
+            
+            <button class="btn" id="analyzeBtn" style="width: 100%;" disabled>
+                <i class="fas fa-magic"></i> Analyze Reports
+            </button>
+            
+            <div class="uploaded-reports" id="uploadedReports">
+                <h3>Your Reports</h3>
+                <div id="reportList">
+                    <!-- Reports will appear here -->
+                </div>
+            </div>
+            
+            <div class="analysis-section" id="analysisSection">
+                <h3><i class="fas fa-chart-line"></i> Report Analysis</h3>
+                <div id="analysisResults">
+                    <!-- AI analysis will appear here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-section">
+            <h1><i class="fas fa-robot"></i> Report Assistant</h1>
+            <p>Ask questions about your reports and get instant answers</p>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <p>Hello! I'm your Report Assistant. Upload your pregnancy reports on the left, and I can help explain them, highlight important values, and answer any questions you have.</p>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Ask about your reports...">
+                <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // File upload functionality
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const reportList = document.getElementById('reportList');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const analysisSection = document.getElementById('analysisSection');
+        const analysisResults = document.getElementById('analysisResults');
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        
+        let uploadedFiles = [];
+        
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            if (files.length > 0) {
+                uploadedFiles = [...uploadedFiles, ...files];
+                updateReportList();
+                analyzeBtn.disabled = false;
+            }
+        });
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = 'rgba(255, 133, 162, 0.2)';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = '';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '';
+            const files = Array.from(e.dataTransfer.files);
+            if (files.length > 0) {
+                uploadedFiles = [...uploadedFiles, ...files];
+                updateReportList();
+                analyzeBtn.disabled = false;
+            }
+        });
+        
+        function updateReportList() {
+            reportList.innerHTML = '';
+            uploadedFiles.forEach((file, index) => {
+                const reportItem = document.createElement('div');
+                reportItem.className = 'report-item';
+                
+                const icon = file.type.includes('image') ? 'fa-image' : 'fa-file-pdf';
+                
+                reportItem.innerHTML = `
+                    <div class="report-info">
+                        <i class="fas ${icon} report-icon"></i>
+                        <div>
+                            <h4>${file.name}</h4>
+                            <p>${(file.size / 1024).toFixed(1)} KB</p>
+                        </div>
+                    </div>
+                    <div class="report-actions">
+                        <button onclick="removeFile(${index})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                
+                reportList.appendChild(reportItem);
+            });
+        }
+        
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            updateReportList();
+            if (uploadedFiles.length === 0) {
+                analyzeBtn.disabled = true;
+            }
+        }
+        
+        analyzeBtn.addEventListener('click', analyzeReports);
+        
+        function analyzeReports() {
+            analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            analyzeBtn.disabled = true;
+            
+            // Simulate AI analysis (in real app, this would call an API)
+            setTimeout(() => {
+                analyzeBtn.innerHTML = '<i class="fas fa-check"></i> Analysis Complete';
+                
+                // Sample analysis results
+                analysisResults.innerHTML = `
+                    <p>Here's what I found in your reports:</p>
+                    <ul>
+                        <li><span class="highlight">Ultrasound (12 weeks)</span>: Normal fetal development, CRL measuring 5.4cm (appropriate for gestational age)</li>
+                        <li><span class="highlight">Blood Test (16 weeks)</span>: Hemoglobin 11.8 g/dL (slightly low), consider iron-rich foods</li>
+                        <li><span class="highlight">Glucose Test (24 weeks)</span>: 120 mg/dL (normal range)</li>
+                        <li><span class="highlight">Blood Pressure</span>: 110/70 mmHg (excellent)</li>
+                    </ul>
+                    <p>Everything looks good overall! Your baby is developing normally. The slightly low hemoglobin could be addressed with dietary changes or supplements if your doctor recommends.</p>
+                `;
+                
+                analysisSection.style.display = 'block';
+                
+                // Add message to chat
+                addBotMessage("I've analyzed your reports! Everything looks good overall. Your baby is developing normally. You can ask me specific questions about any of the findings.");
+                
+                // Reset button after delay
+                setTimeout(() => {
+                    analyzeBtn.innerHTML = '<i class="fas fa-magic"></i> Analyze Reports';
+                    analyzeBtn.disabled = false;
+                }, 3000);
+            }, 3000);
+        }
+        
+        // Chat functionality
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (message === '') return;
+            
+            addUserMessage(message);
+            userInput.value = '';
+            
+            // Simulate AI thinking
+            const thinkingMsg = document.createElement('div');
+            thinkingMsg.className = 'message bot-message thinking';
+            thinkingMsg.innerHTML = '<p><i class="fas fa-circle-notch fa-spin"></i> Thinking...</p>';
+            chatMessages.appendChild(thinkingMsg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Generate response after delay
+            setTimeout(() => {
+                document.querySelector('.thinking').remove();
+                const response = generateResponse(message);
+                addBotMessage(response);
+            }, 1500);
+        }
+        
+        function addUserMessage(text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message user-message';
+            msgDiv.innerHTML = `<p>${text}</p>`;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function addBotMessage(text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message bot-message';
+            msgDiv.innerHTML = `<p>${text}</p>`;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function generateResponse(question) {
+            question = question.toLowerCase();
+            
+            if (question.includes('hemoglobin') || question.includes('anemia')) {
+                return "Your hemoglobin level is slightly low at 11.8 g/dL (normal range for pregnancy is 11.5-15.5). This could indicate mild anemia, which is common in pregnancy. I recommend:\n\n1. Iron-rich foods like spinach, red meat, and lentils\n2. Vitamin C with meals to enhance iron absorption\n3. Discuss with your doctor about possible iron supplements\n\nWould you like me to suggest some iron-rich recipes?";
+            } else if (question.includes('ultrasound') || question.includes('scan')) {
+                return "Your 12-week ultrasound shows normal fetal development with a Crown-Rump Length (CRL) of 5.4cm, which is perfect for your gestational age. The nuchal translucency measurement was normal (not shown in your reports but typically done at this scan), which is reassuring. Everything looks on track!";
+            } else if (question.includes('glucose') || question.includes('sugar')) {
+                return "Your glucose test result was 120 mg/dL, which is within the normal range (typically <140 mg/dL is normal for the 1-hour test). This means you have a low risk of gestational diabetes. Continue maintaining a balanced diet with complex carbohydrates.";
+            } else if (question.includes('blood pressure')) {
+                return "Your blood pressure is excellent at 110/70 mmHg. During pregnancy, we like to see it below 120/80. Yours is ideal! Continue with your current routine and maintain good hydration.";
+            } else if (question.includes('next') && question.includes('test')) {
+                return "Based on your current week (24 weeks), your next important tests will be:\n\n1. Repeat hemoglobin test at 28 weeks\n2. Rh antibody screen if you're Rh-negative\n3. Possibly another ultrasound at 28-32 weeks for growth assessment\n\nYour doctor will advise the exact schedule.";
+            } else {
+                return "I can answer questions about your uploaded reports regarding:\n\n- Ultrasound findings\n- Blood test results\n- Glucose screening\n- Blood pressure\n- What to expect next\n\nTry asking about specific values or tests from your reports. For example: \"Is my hemoglobin level normal?\" or \"What does my ultrasound report mean?\"";
+            }
+        }
+    </script>
+</body>
+</html>

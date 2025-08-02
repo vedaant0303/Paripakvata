@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlossomMom | Your Complete Pregnancy Companion</title>
+    <style>
+        :root {
+            --primary: #FF85A2;
+            --primary-light: #FFB6C1;
+            --secondary: #FFD6E0;
+            --accent: #A78AFF;
+            --accent-light: #D9CCFF;
+            --light: #FFF4F6;
+            --dark: #5E2B42;
+            --text: #4A2B3A;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), #FF6B8B);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1530046339915-7c0b9a7b9a1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            position: relative;
+            color: white;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(94, 43, 66, 0.8), rgba(255, 133, 162, 0.6));
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            background-color: var(--accent-light);
+            color: var(--dark);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--secondary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Pregnancy Tracker Styles */
+        .tracker-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 2rem;
+        }
+        
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .week-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .week-btn {
+            background: var(--light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .week-btn:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+        
+        .current-week {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .tracker-content {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .fetal-development {
+            flex: 1;
+            background: var(--light);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .baby-size {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        
+        .baby-comparison {
+            font-style: italic;
+            color: var(--text);
+        }
+        
+        .baby-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: url('https://via.placeholder.com/200') center/contain no-repeat;
+        }
+        
+        .week-details {
+            flex: 1;
+        }
+        
+        .appointment-reminder {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        /* Community Forum Styles */
+        .forum-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .due-date-groups {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+        
+        .due-date-group {
+            min-width: 120px;
+            padding: 0.8rem 1.2rem;
+            background: var(--light);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--secondary);
+        }
+        
+        .due-date-group.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .forum-posts {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .forum-post {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .forum-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Nutrition Guide Styles */
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .recipe-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .recipe-image {
+            height: 200px;
+            background: url('https://via.placeholder.com/300x200') center/cover;
+        }
+        
+        .recipe-content {
+            padding: 1.5rem;
+        }
+        
+        .recipe-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .recipe-tag {
+            background: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .meal-planner {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        /* Emergency Features Styles */
+        .emergency-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .emergency-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .emergency-card.red {
+            border-top: 5px solid #FF6B6B;
+        }
+        
+        .emergency-card.blue {
+            border-top: 5px solid #6B8CFF;
+        }
+        
+        .emergency-card.purple {
+            border-top: 5px solid #A78AFF;
+        }
+        
+        .emergency-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .symptom-checklist {
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+        
+        .symptom-item {
+            margin-bottom: 1rem;
+        }
+        
+        .hospital-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1.5rem;
+        }
+        
+        .hospital-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .contact-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+        
+        .contact-icon {
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--dark), #3D1E2F);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            overflow: hidden;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary), #FF6B8B);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chatbot-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+            background-color: var(--light);
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+            padding: 0.8rem;
+            border-radius: 15px;
+            line-height: 1.4;
+        }
+        
+        .user-message {
+            background-color: var(--accent);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background-color: white;
+            border: 1px solid var(--secondary);
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 0.8rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .chatbot-input button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 0.5rem;
+            cursor: pointer;
+        }
+        
+        /* Reports Section Styles */
+        .reports-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .upload-area {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .upload-box {
+            border: 2px dashed var(--primary);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-box:hover {
+            background-color: rgba(255, 133, 162, 0.1);
+        }
+        
+        .upload-box i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .document-categories {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .category {
+            padding: 0.6rem 1.2rem;
+            background-color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        
+        .category.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .document-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--secondary);
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .doc-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .doc-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .view-btn, .share-btn {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .view-btn:hover {
+            background-color: var(--dark);
+        }
+        
+        .share-btn {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .share-btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* Floating Chat Button */
+        .chat-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), #FF6B8B);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-seedling logo-icon"></i>
+            Paripakvata
+        </div>
+        <div class="nav-links">
+            <a href="#tracker">Pregnancy Tracker</a>
+            <a href="#reports">Health Reports</a>
+            <a href="#community">Community</a>
+            <a href="#nutrition">Nutrition</a>
+            <a href="#emergency">Emergency</a>
+            <a href="#" class="btn">Sign In</a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Beautiful Pregnancy Journey</h1>
+            <p>From first heartbeat to first steps, we're with you every step of the way with personalized care, AI support, and secure document storage.</p>
+            <div>
+                <a href="#" class="btn">Get Started</a>
+                <a href="#" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="tracker">
+        <div class="section-header">
+            <h2><i class="fas fa-calendar-alt"></i> Pregnancy Tracker</h2>
+            <p>Track your pregnancy week by week with personalized insights and reminders</p>
+        </div>
+        
+        <div class="tracker-container">
+            <div class="tracker-header">
+                <h3>Your Pregnancy Progress</h3>
+                <div class="week-selector">
+                    <button class="week-btn"><i class="fas fa-chevron-left"></i></button>
+                    <span class="current-week">Week 24</span>
+                    <button class="week-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="tracker-content">
+                <div class="fetal-development">
+                    <h4>Your Baby's Development</h4>
+                    <div class="baby-image"></div>
+                    <p class="baby-size">About 12 inches long</p>
+                    <p class="baby-comparison">Size of an ear of corn</p>
+                    <p>Your baby's taste buds are developing now, and their lungs are forming "branches" of the respiratory "tree." Their skin is still thin and translucent, but that will start to change soon.</p>
+                </div>
+                
+                <div class="week-details">
+                    <h4>What to Expect This Week</h4>
+                    <ul>
+                        <li>You might notice more backaches as your belly grows</li>
+                        <li>Your uterus is now the size of a soccer ball</li>
+                        <li>You may experience leg cramps, especially at night</li>
+                        <li>Your baby is practicing breathing movements</li>
+                        <li>You might start noticing Braxton Hicks contractions</li>
+                    </ul>
+                    
+                    <div class="appointment-reminder">
+                        <h5><i class="fas fa-bell"></i> Upcoming Appointment</h5>
+                        <p><strong>Glucose Screening Test</strong> - Recommended between 24-28 weeks</p>
+                        <p><i class="fas fa-clock"></i> Due in 3 days</p>
+                        <button class="btn" style="margin-top: 1rem;">Schedule Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="reports">
+        <div class="section-header">
+            <h2><i class="fas fa-file-medical"></i> Health Reports</h2>
+            <p>Store, organize, and understand all your medical documents in one secure place</p>
+        </div>
+        
+        <div class="reports-section">
+            <div class="upload-area">
+                <div class="upload-box">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop your medical reports here or click to browse</p>
+                    <input type="file" id="report-upload" accept=".pdf,.jpg,.png,.jpeg">
+                </div>
+                <button class="btn scan-btn">Scan Report</button>
+            </div>
+            
+            <div class="document-categories">
+                <div class="category active" data-category="all">All Documents</div>
+                <div class="category" data-category="ultrasound">Ultrasounds</div>
+                <div class="category" data-category="blood-test">Blood Tests</div>
+                <div class="category" data-category="prescription">Prescriptions</div>
+                <div class="category" data-category="other">Others</div>
+            </div>
+            
+            <div class="documents-grid">
+                <div class="document-card" data-category="ultrasound">
+                    <div class="doc-icon"><i class="fas fa-baby"></i></div>
+                    <h4>First Trimester Scan</h4>
+                    <p>12 weeks</p>
+                    <div class="doc-actions">
+                        <button class="view-btn"><i class="fas fa-eye"></i> View</button>
+                        <button class="share-btn"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+                
+                <div class="document-card" data-category="blood-test">
+                    <div class="doc-icon"><i class="fas fa-tint"></i></div>
+                    <h4>Blood Work</h4>
+                    <p>16 weeks</p>
+                    <div class="doc-actions">
+                        <button class="view-btn"><i class="fas fa-eye"></i> View</button>
+                        <button class="share-btn"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+                
+                <div class="document-card" data-category="prescription">
+                    <div class="doc-icon"><i class="fas fa-prescription-bottle-alt"></i></div>
+                    <h4>Prenatal Vitamins</h4>
+                    <p>Prescribed at 8 weeks</p>
+                    <div class="doc-actions">
+                        <button class="view-btn"><i class="fas fa-eye"></i> View</button>
+                        <button class="share-btn"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="community">
+        <div class="section-header">
+            <h2><i class="fas fa-users"></i> Community Forum</h2>
+            <p>Connect with other expecting mothers and share your experiences</p>
+        </div>
+        
+        <div class="forum-container">
+            <h3>Groups by Due Date Month</h3>
+            <div class="due-date-groups">
+                <div class="due-date-group">January 2024</div>
+                <div class="due-date-group active">February 2024</div>
+                <div class="due-date-group">March 2024</div>
+                <div class="due-date-group">April 2024</div>
+                <div class="due-date-group">May 2024</div>
+                <div class="due-date-group">June 2024</div>
+            </div>
+            
+            <div class="forum-posts">
+                <div class="forum-post">
+                    <div class="post-header">
+                        <div class="user-avatar">SM</div>
+                        <div>
+                            <h4>Sarah M.</h4>
+                            <p>Due February 15, 2024</p>
+                        </div>
+                    </div>
+                    <p>Has anyone else been experiencing really bad heartburn? I'm 24 weeks and it's been keeping me up at night. Any remedies that worked for you?</p>
+                    <div class="post-actions">
+                        <button><i class="fas fa-heart"></i> 12</button>
+                        <button><i class="fas fa-comment"></i> 8 comments</button>
+                    </div>
+                </div>
+                
+                <div class="forum-post">
+                    <div class="post-header">
+                        <div class="user-avatar">JP</div>
+                        <div>
+                            <h4>Jessica P.</h4>
+                            <p>Due February 22, 2024</p>
+                        </div>
+                    </div>
+                    <p>Just had my glucose test yesterday and passed! For those nervous about it, it wasn't as bad as I thought. The drink was super sweet but manageable. The worst part was the waiting!</p>
+                    <div class="post-actions">
+                        <button><i class="fas fa-heart"></i> 24</button>
+                        <button><i class="fas fa-comment"></i> 15 comments</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn">Start New Discussion</button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="nutrition">
+        <div class="section-header">
+            <h2><i class="fas fa-utensils"></i> Nutrition Guide</h2>
+            <p>Discover pregnancy-safe recipes and meal plans tailored to your needs</p>
+        </div>
+        
+        <div class="nutrition-grid">
+            <div class="recipe-card">
+                <div class="recipe-image" style="background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="recipe-content">
+                    <h3>Spinach & Feta Omelet</h3>
+                    <p>Packed with protein and iron for you and your baby</p>
+                    <div class="recipe-tags">
+                        <span class="recipe-tag">Breakfast</span>
+                        <span class="recipe-tag">High Iron</span>
+                        <span class="recipe-tag">Quick</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-image" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="recipe-content">
+                    <h3>Quinoa Veggie Bowl</h3>
+                    <p>Complete protein with folate-rich vegetables</p>
+                    <div class="recipe-tags">
+                        <span class="recipe-tag">Lunch</span>
+                        <span class="recipe-tag">High Folate</span>
+                        <span class="recipe-tag">Vegetarian</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-image" style="background-image: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="recipe-content">
+                    <h3>Salmon with Asparagus</h3>
+                    <p>Omega-3s for baby's brain development</p>
+                    <div class="recipe-tags">
+                        <span class="recipe-tag">Dinner</span>
+                        <span class="recipe-tag">High Omega-3</span>
+                        <span class="recipe-tag">Low Mercury</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="meal-planner">
+            <h3><i class="fas fa-calendar-alt"></i> Weekly Meal Planner</h3>
+            <p>Plan your meals for optimal pregnancy nutrition</p>
+            
+            <div style="overflow-x: auto; margin-top: 2rem;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--primary); color: white;">
+                            <th style="padding: 1rem; text-align: left;">Day</th>
+                            <th style="padding: 1rem; text-align: left;">Breakfast</th>
+                            <th style="padding: 1rem; text-align: left;">Lunch</th>
+                            <th style="padding: 1rem; text-align: left;">Dinner</th>
+                            <th style="padding: 1rem; text-align: left;">Snacks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 1rem;">Monday</td>
+                            <td style="padding: 1rem;">Greek yogurt with granola and berries</td>
+                            <td style="padding: 1rem;">Quinoa salad with chickpeas</td>
+                            <td style="padding: 1rem;">Grilled chicken with sweet potato</td>
+                            <td style="padding: 1rem;">Almonds, apple slices</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 1rem;">Tuesday</td>
+                            <td style="padding: 1rem;">Whole grain toast with avocado</td>
+                            <td style="padding: 1rem;">Lentil soup with whole grain bread</td>
+                            <td style="padding: 1rem;">Baked salmon with asparagus</td>
+                            <td style="padding: 1rem;">Cheese cubes, pear</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn">Generate Meal Plan</button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="emergency">
+        <div class="section-header">
+            <h2><i class="fas fa-first-aid"></i> Emergency Resources</h2>
+            <p>Important safety information and emergency contacts</p>
+        </div>
+        
+        <div class="emergency-features">
+            <div class="emergency-card red">
+                <i class="fas fa-exclamation-triangle" style="font-size: 2.5rem; color: #FF6B6B;"></i>
+                <h3>Red Flag Symptoms</h3>
+                <p>Know when to seek immediate medical attention</p>
+                
+                <div class="symptom-checklist">
+                    <div class="symptom-item">
+                        <input type="checkbox" id="symptom1">
+                        <label for="symptom1">Severe abdominal pain</label>
+                    </div>
+                    <div class="symptom-item">
+                        <input type="checkbox" id="symptom2">
+                        <label for="symptom2">Heavy vaginal bleeding</label>
+                    </div>
+                    <div class="symptom-item">
+                        <input type="checkbox" id="symptom3">
+                        <label for="symptom3">Sudden severe headache</label>
+                    </div>
+                    <div class="symptom-item">
+                        <input type="checkbox" id="symptom4">
+                        <label for="symptom4">Decreased fetal movement</label>
+                    </div>
+                    <div class="symptom-item">
+                        <input type="checkbox" id="symptom5">
+                        <label for="symptom5">Visual disturbances</label>
+                    </div>
+                </div>
+                
+                <button class="btn" style="margin-top: 1.5rem; background: #FF6B6B;">Call Your Doctor</button>
+            </div>
+            
+            <div class="emergency-card blue">
+                <i class="fas fa-hospital" style="font-size: 2.5rem; color: #6B8CFF;"></i>
+                <h3>Nearby Hospitals</h3>
+                <p>Locations with maternity services</p>
+                
+                <div class="hospital-list">
+                    <div class="hospital-item">
+                        <div>
+                            <h4>City General Hospital</h4>
+                            <p>1.2 miles away</p>
+                        </div>
+                        <div>
+                            <a href="tel:+15551234567"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                    <div class="hospital-item">
+                        <div>
+                            <h4>Women's Health Center</h4>
+                            <p>2.5 miles away</p>
+                        </div>
+                        <div>
+                            <a href="tel:+15551234568"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                    <div class="hospital-item">
+                        <div>
+                            <h4>Regional Medical Center</h4>
+                            <p>3.1 miles away</p>
+                        </div>
+                        <div>
+                            <a href="tel:+15551234569"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" style="margin-top: 1.5rem; background: #6B8CFF;">View More</button>
+            </div>
+            
+            <div class="emergency-card purple">
+                <i class="fas fa-address-book" style="font-size: 2.5rem; color: #A78AFF;"></i>
+                <h3>Emergency Contacts</h3>
+                <p>Important numbers for quick access</p>
+                
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <i class="fas fa-user-md contact-icon"></i>
+                        <div>
+                            <h4>Dr. Sarah Johnson</h4>
+                            <p>OB-GYN</p>
+                            <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-ambulance contact-icon"></i>
+                        <div>
+                            <h4>Emergency Services</h4>
+                            <p>911</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-hospital contact-icon"></i>
+                        <div>
+                            <h4>Labor & Delivery</h4>
+                            <p><a href="tel:+15551234568">(555) 123-4568</a></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" style="margin-top: 1.5rem; background: #A78AFF;">Add Contact</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="logo" style="justify-content: center;">
+            <i class="fas fa-seedling logo-icon"></i>
+            Paripakvata
+        </div>
+        
+        <p>Your trusted companion through every stage of pregnancy</p>
+        
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+            <a href="#">FAQ</a>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+        
+        <p>&copy; 2023 BlossomMom. All rights reserved.</p>
+    </footer>
+    
+    <!-- Chatbot Container (initially hidden) -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Blossom AI Assistant</h3>
+            <button class="close-chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages">
+            <div class="message bot-message">
+                <p>Hello there! I'm Blossom, your pregnancy AI companion. How can I help you today? You can ask me about symptoms, nutrition, exercise, or anything else pregnancy-related!</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" placeholder="Ask me anything about your pregnancy..." id="user-input">
+            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <!-- Floating Chat Button -->
+    <div class="chat-button" id="chat-button">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    
+    <script>
+        // Toggle chatbot visibility
+        document.getElementById('chat-button').addEventListener('click', function() {
+            const chatbot = document.getElementById('chatbot');
+            chatbot.style.display = chatbot.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // Close chatbot
+        document.querySelector('.close-chat').addEventListener('click', function() {
+            document.getElementById('chatbot').style.display = 'none';
+        });
+        
+        // AI Chatbot functionality
+        document.getElementById('send-btn').addEventListener('click', function() {
+            const userInput = document.getElementById('user-input').value;
+            if (userInput.trim() === '') return;
+            
+            // Add user message to chat
+            const messagesDiv = document.querySelector('.chatbot-messages');
+            messagesDiv.innerHTML += `
+                <div class="message user-message">
+                    <p>${userInput}</p>
+                </div>
+            `;
+            
+            // Clear input
+            document.getElementById('user-input').value = '';
+            
+            // Simulate AI thinking
+            messagesDiv.innerHTML += `
+                <div class="message bot-message thinking">
+                    <p><i class="fas fa-circle-notch fa-spin"></i> Thinking...</p>
+                </div>
+            `;
+            
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            // In a real implementation, this would call an API
+            setTimeout(() => {
+                // Remove thinking message
+                document.querySelector('.thinking').remove();
+                
+                // Generate response (in real app, this would come from AI)
+                const response = generateAIResponse(userInput);
+                
+                // Add AI response
+                messagesDiv.innerHTML += `
+                    <div class="message bot-message">
+                        <p>${response}</p>
+                    </div>
+                `;
+                
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1500);
+        });
+        
+        function generateAIResponse(question) {
+            // This is simplified - a real implementation would use NLP/AI
+            question = question.toLowerCase();
+            
+            if (question.includes('nausea') || question.includes('morning sickness')) {
+                return "Morning sickness is very common in early pregnancy, especially in the first trimester. Try eating small, frequent meals and ginger tea. If it's severe, consult your doctor about safe medications.";
+            } else if (question.includes('safe to exercise') || question.includes('workout')) {
+                return "Most exercises are safe during pregnancy if you were active before. Walking, swimming, and prenatal yoga are excellent choices. Avoid contact sports and exercises where you might lose balance. Always listen to your body and consult your doctor.";
+            } else if (question.includes('food to avoid')) {
+                return "During pregnancy, avoid raw fish, undercooked meat, unpasteurized dairy, deli meats unless heated, and high-mercury fish. Make sure all foods are properly washed and cooked.";
+            } else if (question.includes('baby move') || question.includes('kicking')) {
+                return "Most women feel their baby move between 18-25 weeks. By your third trimester, you should feel regular movement. If you notice decreased movement, try drinking something cold and lying on your left side. If movements don't increase, contact your healthcare provider.";
+            } else if (question.includes('sleep') || question.includes('insomnia')) {
+                return "Sleep difficulties are common during pregnancy. Try sleeping on your left side with pillows for support, establish a relaxing bedtime routine, and limit fluids before bed. If discomfort keeps you awake, ask your doctor about safe sleep aids.";
+            } else {
+                return "That's a great question about your pregnancy! While I can provide general information, please remember I'm not a doctor. For personalized medical advice, always consult your healthcare provider. For your question: Many women experience similar concerns. The most important thing is to listen to your body and maintain regular prenatal checkups.";
+            }
+        }
+        
+        // Document upload and display logic
+        document.getElementById('report-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // In real implementation, upload to server
+                alert(`Uploading ${file.name}...`);
+                
+                // Simulate adding to documents grid
+                const newDoc = document.createElement('div');
+                newDoc.className = 'document-card';
+                newDoc.setAttribute('data-category', 'other');
+                newDoc.innerHTML = `
+                    <div class="doc-icon"><i class="fas fa-file-alt"></i></div>
+                    <h4>${file.name.split('.')[0]}</h4>
+                    <p>Uploaded today</p>
+                    <div class="doc-actions">
+                        <button class="view-btn"><i class="fas fa-eye"></i> View</button>
+                        <button class="share-btn"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                `;
+                
+                document.querySelector('.documents-grid').prepend(newDoc);
+            }
+        });
+        
+        // Filter documents by category
+        document.querySelectorAll('.category').forEach(cat => {
+            cat.addEventListener('click', function() {
+                document.querySelector('.category.active').classList.remove('active');
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                const allDocs = document.querySelectorAll('.document-card');
+                
+                allDocs.forEach(doc => {
+                    if (category === 'all' || doc.getAttribute('data-category') === category) {
+                        doc.style.display = 'block';
+                    } else {
+                        doc.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Filter forum by due date group
+        document.querySelectorAll('.due-date-group').forEach(group => {
+            group.addEventListener('click', function() {
+                document.querySelector('.due-date-group.active').classList.remove('active');
+                this.classList.add('active');
+                // In real implementation, this would filter forum posts
+            });
+        });
+    </script>
+    <!-- In your navbar (replace the existing chatbot link) -->
+<a href="ai-assistant.html" class="nav-links">
+    <i class="fas fa-robot"></i> AI Report Assistant
+</a>
+
+<!-- Or as a feature card in your main content -->
+<div class="feature-card">
+    <i class="fas fa-microscope feature-icon"></i>
+    <h3>Report Analysis AI</h3>
+    <p>Get detailed explanations of your medical reports from our specialized AI</p>
+    <a href="ai-assistant.html" class="btn" style="margin-top: 1rem;">Try Report Assistant</a>
+</div>
+<!-- Add this section to both index.html and ai-assistant.html -->
+<div class="mobile-scan-section">
+    <h3><i class="fas fa-mobile-alt"></i> Scan Documents with Your Phone</h3>
+    <div class="scan-options">
+        <button id="openCameraBtn" class="btn scan-btn">
+            <i class="fas fa-camera"></i> Open Camera Scanner
+        </button>
+        <p class="or-divider">or</p>
+        <button id="uploadFromDeviceBtn" class="btn scan-btn">
+            <i class="fas fa-upload"></i> Upload from Device
+        </button>
+    </div>
+    <div class="scanner-container" id="scannerContainer" style="display:none;">
+        <div class="scanner-ui">
+            <video id="scannerVideo" width="100%" playsinline></video>
+            <canvas id="scannerCanvas" style="display:none;"></canvas>
+            <div class="scanner-controls">
+                <button id="captureBtn" class="btn">
+                    <i class="fas fa-camera"></i> Capture
+                </button>
+                <button id="cancelScanBtn" class="btn btn-outline">
+                    Cancel
+                </button>
+            </div>
+            <div class="scan-guidelines">
+                <p><i class="fas fa-lightbulb"></i> Tips: Place document on flat surface with good lighting</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this modal for scanned results -->
+<div class="scan-result-modal" id="scanResultModal" style="display:none;">
+    <div class="modal-content">
+        <h4>Review Your Scan</h4>
+        <img id="scannedImagePreview" src="" alt="Scanned document" style="max-width:100%;">
+        <div class="modal-actions">
+            <button id="retakeScanBtn" class="btn">
+                <i class="fas fa-redo"></i> Retake
+            </button>
+            <button id="saveScanBtn" class="btn">
+                <i class="fas fa-save"></i> Save Document
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Add these styles to your CSS */
+    .mobile-scan-section {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 2rem 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .scan-options {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+    
+    .or-divider {
+        margin: 0.5rem 0;
+        font-weight: bold;
+        color: var(--primary);
+    }
+    
+    .scanner-ui {
+        position: relative;
+        margin: 1rem 0;
+    }
+    
+    .scanner-controls {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .scan-guidelines {
+        background: var(--light);
+        padding: 0.8rem;
+        border-radius: 10px;
+        margin-top: 1rem;
+        text-align: center;
+    }
+    
+    .scan-result-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+    
+    .modal-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        max-width: 90%;
+        max-height: 90%;
+        overflow: auto;
+        text-align: center;
+    }
+    
+    .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    
+    /* Animation for scan capture */
+    @keyframes flash {
+        0% { opacity: 0; }
+        50% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+    
+    .flash-effect {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        animation: flash 0.5s;
+        pointer-events: none;
+    }
+</style>
+
+<script>
+    // Add this script to handle mobile document scanning
+    document.addEventListener('DOMContentLoaded', function() {
+        const openCameraBtn = document.getElementById('openCameraBtn');
+        const uploadFromDeviceBtn = document.getElementById('uploadFromDeviceBtn');
+        const scannerContainer = document.getElementById('scannerContainer');
+        const scannerVideo = document.getElementById('scannerVideo');
+        const scannerCanvas = document.getElementById('scannerCanvas');
+        const captureBtn = document.getElementById('captureBtn');
+        const cancelScanBtn = document.getElementById('cancelScanBtn');
+        const scanResultModal = document.getElementById('scanResultModal');
+        const scannedImagePreview = document.getElementById('scannedImagePreview');
+        const retakeScanBtn = document.getElementById('retakeScanBtn');
+        const saveScanBtn = document.getElementById('saveScanBtn');
+        
+        let stream = null;
+        
+        // Open camera scanner
+        openCameraBtn.addEventListener('click', async function() {
+            try {
+                scannerContainer.style.display = 'block';
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: 'environment',
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    },
+                    audio: false
+                });
+                scannerVideo.srcObject = stream;
+                scannerVideo.play();
+            } catch (err) {
+                console.error("Error accessing camera:", err);
+                alert("Could not access camera. Please check permissions.");
+            }
+        });
+        
+        // Upload from device
+        uploadFromDeviceBtn.addEventListener('click', function() {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*,application/pdf';
+            fileInput.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    previewScannedDocument(file);
+                }
+            };
+            fileInput.click();
+        });
+        
+        // Capture image from camera
+        captureBtn.addEventListener('click', function() {
+            // Add flash effect
+            const flash = document.createElement('div');
+            flash.className = 'flash-effect';
+            scannerVideo.parentNode.appendChild(flash);
+            setTimeout(() => flash.remove(), 500);
+            
+            // Capture image
+            const context = scannerCanvas.getContext('2d');
+            scannerCanvas.width = scannerVideo.videoWidth;
+            scannerCanvas.height = scannerVideo.videoHeight;
+            context.drawImage(scannerVideo, 0, 0, scannerCanvas.width, scannerCanvas.height);
+            
+            // Convert to blob and preview
+            scannerCanvas.toBlob(function(blob) {
+                previewScannedDocument(blob);
+            }, 'image/jpeg', 0.8);
+        });
+        
+        // Cancel scanning
+        cancelScanBtn.addEventListener('click', function() {
+            stopCamera();
+            scannerContainer.style.display = 'none';
+        });
+        
+        // Retake scan
+        retakeScanBtn.addEventListener('click', function() {
+            scanResultModal.style.display = 'none';
+        });
+        
+        // Save scan
+        saveScanBtn.addEventListener('click', function() {
+            const blob = dataURLtoBlob(scannedImagePreview.src);
+            saveDocumentToStorage(blob);
+            scanResultModal.style.display = 'none';
+            stopCamera();
+            scannerContainer.style.display = 'none';
+        });
+        
+        function previewScannedDocument(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                scannedImagePreview.src = e.target.result;
+                scanResultModal.style.display = 'flex';
+            };
+            
+            if (file instanceof Blob) {
+                reader.readAsDataURL(file);
+            } else {
+                // Handle case where it's already a file object
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                scannerVideo.srcObject = null;
+                stream = null;
+            }
+        }
+        
+        function dataURLtoBlob(dataURL) {
+            const arr = dataURL.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+        
+        function saveDocumentToStorage(blob) {
+            // Generate unique filename
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+            const filename = `document-${timestamp}.jpg`;
+            
+            // Create a file object
+            const file = new File([blob], filename, { type: blob.type });
+            
+            // Add to uploaded files list (for AI assistant page)
+            if (typeof uploadedFiles !== 'undefined') {
+                uploadedFiles.push(file);
+                updateReportList();
+            }
+            
+            // Save to local storage (simplified - in real app would use server storage)
+            const documentData = {
+                id: Date.now(),
+                name: filename,
+                date: new Date().toLocaleDateString(),
+                type: blob.type.includes('pdf') ? 'pdf' : 'image',
+                preview: URL.createObjectURL(blob)
+            };
+            
+            let storedDocuments = JSON.parse(localStorage.getItem('pregnancyDocuments') || []);
+            storedDocuments.push(documentData);
+            localStorage.setItem('pregnancyDocuments', JSON.stringify(storedDocuments));
+            
+            // Notify user
+            alert(`Document "${filename}" saved successfully!`);
+            
+            // Update UI (if on documents page)
+            if (typeof updateDocumentsGrid === 'function') {
+                updateDocumentsGrid();
+            }
+            
+            // Enable AI analysis button if on AI page
+            if (typeof analyzeBtn !== 'undefined') {
+                analyzeBtn.disabled = false;
+            }
+        }
+        
+        // Handle sending document to AI chatbot
+        function sendDocumentToChatbot(documentId) {
+            // In a real app, this would send the document to your backend for processing
+            const storedDocuments = JSON.parse(localStorage.getItem('pregnancyDocuments') || []);
+            const document = storedDocuments.find(doc => doc.id === documentId);
+            
+            if (document) {
+                if (typeof addBotMessage !== 'undefined') {
+                    addBotMessage(`I see you've uploaded ${document.name}. What would you like to know about this document? I can help explain medical terms, highlight important values, or summarize findings.`);
+                } else {
+                    // If not on chatbot page, redirect with document reference
+                    window.location.href = `ai-assistant.html?document=${documentId}`;
+                }
+            }
+        }
+    });
+</script>
+<!-- In index.html -->
+<script src="js/blossommom.js"></script>
+<script src="js/scanner.js"></script>
+
+<!-- In ai-assistant.html -->
+<script src="js/blossommom-ai.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/blossommom-chatbot.js"></script>
+</body>
+</html>
